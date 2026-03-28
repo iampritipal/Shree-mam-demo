@@ -647,19 +647,42 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className={`grid grid-cols-2 md:grid-cols-4 gap-4 ${isVisible('gallery') ? 'animate-fade-up' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-            <div className="relative rounded-2xl overflow-hidden md:col-span-2 md:row-span-2 h-[300px] md:h-auto shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ${isVisible('gallery') ? 'animate-fade-up' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isVisible('gallery') ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[320px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
+            >
               <Image src="/sweets.jpg" alt="Fresh mithai display" fill className="object-cover img-zoom" />
-            </div>
-            <div className="relative rounded-2xl overflow-hidden h-[180px] md:h-[220px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isVisible('gallery') ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[320px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
+            >
               <Image src="/namkeen.jpg" alt="Namkeen varieties" fill className="object-cover img-zoom" />
-            </div>
-            <div className="relative rounded-2xl overflow-hidden h-[180px] md:h-[220px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isVisible('gallery') ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[320px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
+            >
               <Image src="/bakery.jpg" alt="Fresh bakery items" fill className="object-cover img-zoom" />
-            </div>
-            <div className="relative rounded-2xl overflow-hidden col-span-2 h-[200px] md:h-[220px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isVisible('gallery') ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+              transition={{ delay: 0.4, duration: 0.5 }}
+              className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[320px] sm:col-span-2 lg:col-span-3 shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
+            >
               <Image src="/shop-interior.jpg" alt="Shree Mam shop interior" fill className="object-cover img-zoom" />
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
