@@ -1,13 +1,18 @@
 'use client'
 
 import Image from 'next/image'
-import { Phone, MapPin, Star, ChefHat, Leaf, Clock, Users, Truck, MessageCircle, ArrowRight, Heart, Menu, X } from 'lucide-react'
+import { Phone, MapPin, Star, ChefHat, Leaf, Clock, Users, Truck, MessageCircle, ArrowRight, Heart, Menu, X, ShoppingCart } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Toaster } from 'react-hot-toast'
+import ContactForm from '@/components/ContactForm'
+import OrderForm from '@/components/OrderForm'
 
 export default function Home() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set())
+  const [selectedProduct, setSelectedProduct] = useState<string | null>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,6 +45,16 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#F8F5F0] text-[#2B2B2B] overflow-x-hidden">
+      <Toaster position="top-center" toastOptions={{ duration: 3000 }} />
+      
+      <AnimatePresence>
+        {selectedProduct && (
+          <OrderForm
+            productName={selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* ============================== */}
       {/* NAVIGATION                     */}
@@ -366,9 +381,18 @@ export default function Home() {
                 <div className="p-6">
                   <h3 className="text-[22px] font-serif font-bold text-[#7A1E1E] mb-3">{product.title}</h3>
                   <p className="text-[#2B2B2B] text-[15px] leading-[1.65] mb-4">{product.desc}</p>
-                  <div className="flex items-center gap-2 text-[#D4A017]">
-                    <Clock size={14} />
-                    <span className="text-sm font-semibold">{product.freshTag}</span>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-[#D4A017]">
+                      <Clock size={14} />
+                      <span className="text-sm font-semibold">{product.freshTag}</span>
+                    </div>
+                    <button
+                      onClick={() => setSelectedProduct(product.title)}
+                      className="bg-[#7A1E1E] text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-[#5C1515] transition"
+                    >
+                      <ShoppingCart size={16} />
+                      Order
+                    </button>
                   </div>
                 </div>
               </div>
@@ -576,12 +600,12 @@ export default function Home() {
                 rating: 5
               }
             ].map((review, idx) => (
-              <div
+              <motion.div
                 key={review.name}
-                className={`card-hover bg-white rounded-2xl p-8 shadow-[0_4px_16px_rgba(0,0,0,0.05)] relative ${
-                  isVisible('reviews') ? 'animate-fade-up' : 'opacity-0'
-                }`}
-                style={{ animationDelay: `${idx * 0.15}s` }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isVisible('reviews') ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ delay: idx * 0.15, duration: 0.5 }}
+                className="card-hover bg-white rounded-2xl p-8 shadow-[0_4px_16px_rgba(0,0,0,0.05)] relative"
               >
                 {/* Big quote mark */}
                 <div className="text-[60px] font-serif text-[#D4A017]/20 leading-none absolute top-4 right-6">&ldquo;</div>
@@ -601,7 +625,7 @@ export default function Home() {
                   <div className="font-serif font-bold text-[#7A1E1E] text-[16px]">{review.name}</div>
                   <div className="text-[#6B5B4E] text-sm mt-0.5">{review.context}</div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -707,38 +731,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right — Map Card */}
+            {/* Right — Contact Form */}
             <div className={isVisible('contact') ? 'animate-slide-right' : ''}>
-              <div className="bg-[#7A1E1E] rounded-2xl overflow-hidden shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
-                {/* Map placeholder with actual embed */}
-                <div className="relative w-full h-[280px] bg-[#E4D9CC]">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3653.5!2d72.3!3d23.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMwJzAwLjAiTiA3MsKwMTgnMDAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Shree Mam location map"
-                  />
-                </div>
-                <div className="p-8">
-                  <h3 className="text-xl font-serif font-bold text-white mb-3">Get Directions</h3>
-                  <p className="text-white/70 text-[15px] mb-6 leading-relaxed">
-                    We&rsquo;re in Old Market Yard, Kukarwada — easy to find, right near the main bus stop.
-                  </p>
-                  <a
-                    href="https://maps.google.com/maps/search/Shree+Mam+Kukarwada+Mehsana+384530"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-premium bg-[#D4A017] text-[#2B1810] px-6 py-3 rounded-xl font-bold flex items-center gap-2 w-fit"
-                  >
-                    <MapPin size={18} />
-                    Open in Google Maps
-                  </a>
-                </div>
-              </div>
+              <ContactForm />
             </div>
           </div>
         </div>
